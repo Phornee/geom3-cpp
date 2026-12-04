@@ -54,6 +54,7 @@ std::vector<Hit> Triangle3::intersects(const Line3& line) const {
         const Vector3 point = line.calc_point(hit.lambda);
         const Vector3 weights = barycentric(point);
         if (is_inside(weights)) {
+            hit.point = point;
             hit.normal = normal(point);
             hit.barycentric = weights;
             hits.push_back(std::move(hit));
@@ -74,5 +75,5 @@ std::optional<Hit> Triangle3::closest_intersection(const Line3& line) const {
         return std::nullopt;
     }
 
-    return Hit{intersection->lambda, nullptr, normal(point), weights};
+    return Hit{intersection->lambda, nullptr, point, normal(point), weights};
 }

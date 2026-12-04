@@ -40,7 +40,8 @@ std::vector<Hit> Sphere::intersects(const Line3& line) const {
 
     const auto [first, second] = *solutions;
     const auto make_hit = [this, &line](double lambda) {
-        return Hit{lambda, nullptr, normal(line.calc_point(lambda)), std::nullopt};
+        const Vector3 point = line.calc_point(lambda);
+        return Hit{lambda, nullptr, point, normal(point), std::nullopt};
     };
     if (first == second) {
         return {make_hit(first)};
@@ -67,7 +68,8 @@ std::optional<Hit> Sphere::closest_intersection(const Line3& line) const {
     } else {
         return std::nullopt;
     }
-    return Hit{lambda, nullptr, normal(line.calc_point(lambda))};
+    const Vector3 point = line.calc_point(lambda);
+    return Hit{lambda, nullptr, point, normal(point)};
 }
 
 std::ostream& operator<<(std::ostream& stream, const Sphere& sphere) {

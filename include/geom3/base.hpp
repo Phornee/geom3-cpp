@@ -15,6 +15,7 @@ struct Hit
 {
     double                  lambda = 0.0;
     const Object*           object = nullptr;
+    Vector3                 point = Vector3::zero;
     Vector3                 normal = Vector3::zero;
     std::optional<Vector3>  barycentric = std::nullopt;
 };

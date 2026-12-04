@@ -43,7 +43,8 @@ std::vector<Hit> Plane::intersects(const Line3& line) const {
         return {};
     }
     const double lambda = (-n.dot(line.a) - d) / denominator;
-    return {Hit{lambda, nullptr, n}};
+    const Vector3 point = line.calc_point(lambda);
+    return {Hit{lambda, nullptr, point, n}};
 }
 
 std::optional<Hit> Plane::closest_intersection(const Line3& line) const {
@@ -52,7 +53,8 @@ std::optional<Hit> Plane::closest_intersection(const Line3& line) const {
         return std::nullopt;
     }
     const double lambda = (-n.dot(line.a) - d) / denominator;
-    return Hit{lambda, nullptr, n};
+    const Vector3 point = line.calc_point(lambda);
+    return Hit{lambda, nullptr, point, n};
 }
 
 std::ostream& operator<<(std::ostream& stream, const Plane& plane) {

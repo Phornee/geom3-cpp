@@ -153,11 +153,13 @@ void plane_tests() {
     assert(!plane.closest_intersection(horizontal_line));
     const auto plane_hit = plane.closest_intersection(tilted_line);
     assert(plane_hit && approximately_equal(plane_hit->lambda, 0.5));
+    assert((plane_hit->point == Vector3{0.0, 0.0, 5.0}));
     assert(plane_hit->normal == plane.n);
     assert(!plane_hit->barycentric);
     assert(!plane.closest_intersection(in_plane_line));
     const auto plane_hits = plane.intersects(tilted_line);
     assert(plane_hits.size() == 1);
+    assert((plane_hits.front().point == Vector3{0.0, 0.0, 5.0}));
     assert(plane_hits.front().normal == plane.n);
     assert(!plane_hits.front().barycentric);
     assert(plane.intersects(in_plane_line).empty());
@@ -185,10 +187,12 @@ void triangle_tests() {
     const Line3 ray_inside{{10.0, 5.0, 5.0}, {0.0, 5.0, 5.0}};
     const auto intersections = triangle.intersects(ray_inside);
     assert(intersections.size() == 1);
+    assert((intersections.front().point == Vector3{0.0, 5.0, 5.0}));
     assert(intersections.front().normal == triangle.normal(Vector3{0.0, 5.0, 5.0}));
     assert((intersections.front().barycentric == Vector3{0.0, 0.5, 0.5}));
     const auto triangle_hit = triangle.closest_intersection(ray_inside);
     assert(triangle_hit && approximately_equal(triangle_hit->lambda, 1.0));
+    assert((triangle_hit->point == Vector3{0.0, 5.0, 5.0}));
     assert((triangle_hit->barycentric == Vector3{0.0, 0.5, 0.5}));
 
     const Vector3 outside_barycentric = triangle.barycentric({0.0, 8.0, 1.0});
